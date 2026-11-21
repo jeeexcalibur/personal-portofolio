@@ -9,7 +9,7 @@ onMounted(() => useReveal())
     <div class="awards-head section-head reveal">
       <span class="awards-background-word" aria-hidden="true">RECOGNITION</span>
       <div><p class="section-kicker">BEYOND THE DAY JOB</p><h2>AWARDS &amp; ORGANIZATION</h2></div>
-      <p>Scholarships and student-organisation work that ran alongside study and work.</p>
+      <p>An academic award, a scholarship, and student-organisation work that ran alongside study and work.</p>
     </div>
     <div class="awards-list">
       <NuxtLink

@@ -192,3 +192,69 @@ kode + output terminal) dan 4 gambar galeri 1600x782.
 fallback ke 3 teratas kalau tidak ada yang ditandai. Homepage sekarang: AWS Idle Resource Checker,
 EIS Mobile UI/UX Design, MiniZoo. Chremate tetap ada di `/projects` (grup FULLSTACK DEVELOPMENT).
 Untuk mengganti isi homepage, cukup pindahkan `featured: true` — jangan mengandalkan urutan array.
+
+## Section Certificates (carousel + PDF)
+
+- Posisi: `app/pages/index.vue`, antara `AwardsSection` dan `ExperienceSection` → `#certificates`.
+- Komponen: `app/components/sections/CertificatesSection.vue` (coverflow, bukan grid).
+  - Rail = `overflow-x: auto` + `scroll-snap-type: x mandatory`; nav sentuh memakai native scroll.
+  - Drag mouse: `setPointerCapture` **baru** diambil setelah gerakan > 6 px. Kalau capture diambil
+    saat pointerdown, event `click` ikut ter-retarget ke rail dan klik kartu tidak pernah membuka PDF.
+  - Skala/opasitas per kartu dihitung di `measure()` dari jarak ternormalisasi
+    `|cardCenter − railCenter| / (cardWidth/2)` → `scale 1 → 0.72`, `opacity 1 → 0.5`, plus `zIndex`
+    supaya kartu aktif selalu di atas. Listener scroll di-throttle `requestAnimationFrame`.
+  - Klik kartu aktif atau tombol "VIEW CERTIFICATE" → `window.open(pdf, '_blank', 'noopener')`.
+  - Panah prev/next, counter `01 / 05`, caption (judul + penerbit + tanggal + jumlah halaman),
+    dan bar progres tipis di bawah rail.
+- Aset: `public/certificates/<slug>.jpg` (pratinjau, dari render PDF) + `<slug>.pdf` (file asli).
+  Regenerate dengan `C:\Users\USER\AppData\Local\hermes\cache\scratch\make_certs.py`
+  (PDF A4 landscape 842×595 → JPEG `min(2.2, 1400/w)` q86, lalu PDF-nya disalin).
+- Data: `Certificate` + array `certificates` di `app/data/portfolio.ts`, urut terbaru → terlama.
+  `pages` hanya diisi kalau PDF-nya lebih dari satu halaman; `verifyUrl` dipakai untuk link kredensial.
+- GenBI/HMSI **tidak** diulang di sini — sudah ada di halaman Awards.
+- Menambah sertifikat: taruh PDF di `D:\Project\Raw\Certificates\`, jalankan `make_certs.py`,
+  lalu tambah satu entri di array `certificates`.
+- Build setelah section ini: 2.16 MB / 544 kB gzip.
+
+## Status kerja Maybank di data situs (21 Nov)
+
+`experiences[0]` (maybank-it-infrastructure-engineer) sekarang `APR 2026 — OCT 2026`, deskripsi dan
+`impact.summary` sudah bentuk lampau. Jangan dikembalikan ke "PRESENT": CV, portofolio, dan LinkedIn
+harus sama-sama menyatakan kontrak selesai Oktober 2026. Kalau nanti ada role baru, tambahkan sebagai
+entri baru di atas array, bukan mengubah entri Maybank.
+
+## Award baru: FSTI Top Graduate (21 Nov)
+
+`awards[0]` — `slug: fsti-top-graduate-2026`, kind `ACADEMIC AWARD`, periode `MAY 2026`.
+Sumber: `D:\Project\Raw\Certificates\Prestasi 1.pdf` (SERTIFIKAT FSTI, no. 1732/IT10.1/AK.05/2026,
+6 Mei 2026, ditandatangani Dekan FSTI).
+
+- Aset: `public/awards/credentials/fsti-top-graduate-2026.jpg` (1600×1131) + `.pdf`.
+- Alasan masuk AWARDS, bukan CERTIFICATES: penghargaan ini dinilai pihak lain dan punya cerita
+  (bukan kredensial ujian dengan ID verifikasi). Sertifikat kuliah yang sifatnya juara/penghargaan
+  selalu masuk Awards; hanya pelatihan bersertifikat yang masuk Certificates.
+- Halaman detail: `hero` sengaja **tidak** diisi, gambar diambil dari `gallery[0]`. Di `[slug].vue`
+  ada `heroStyle` yang memasang `object-fit: contain` + rasio asli untuk gambar non-poster, supaya
+  sertifikat landscape tidak ter-crop seperti foto (kelas `--poster` tetap untuk poster portrait HMSI).
+- `credential.image` dibiarkan kosong + kelas `award-detail-credential--text` (grid 1 kolom),
+  jadi sertifikat tidak tampil tiga kali di satu halaman.
+- Section galeri di halaman detail sekarang `v-if="award.gallery?.length"` — award tanpa galeri
+  tidak lagi menyisakan section kosong.
+- Education: `EducationSection.vue` punya field opsional `award: { slug, label }` yang dirender
+  sebagai link kecil di bawah detail ITK → `/awards/fsti-top-graduate-2026`.
+- Scan masih membawa strip "Dipindai dengan CamScanner" di tepi kanan. Tidak dipotong karena logo
+  institusi paling kanan ada di dekat tepi; kalau mau bersih, scan ulang tanpa strip lalu ganti
+  JPG + PDF-nya (rasio 1600×1131 dipakai `heroStyle`, jadi perbarui `width`/`height` di data).
+- Sertifikat memuat nama + NIP Dekan FSTI. Itu bagian dari dokumen resmi; kalau ingin disamarkan,
+  sensor area tanda tangan sebelum publish.
+
+### Published proof (link eksternal) di halaman award
+
+Field baru `Award.press?: { label, source, url, note? }` + `proofLabel?`. Dirender di
+`pages/awards/[slug].vue` sebagai blok PUBLISHED PROOF di atas pagination: judul link (target `_blank`,
+`rel="noopener noreferrer"`), baris sumber + tanggal, lalu catatan. Dipakai award FSTI untuk menautkan
+berita Humas ITK (7 Mei 2026) yang menyebut namanya dan angka 35 SKS konversi MBKM — satu-satunya
+sumber independen yang membuktikan penghargaan ini, karena sertifikatnya milik sendiri.
+**Jangan hapus link ini** saat mengubah award; itu bukti pihak ketiga, bukan klaim pribadi.
+Angka 35 SKS berasal dari berita ITK, bukan dari CV — kalau CV ingin memakainya, sebutkan
+"35 SKS MBKM conversion" dengan sumber yang sama.

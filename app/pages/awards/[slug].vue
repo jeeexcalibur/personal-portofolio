@@ -10,6 +10,14 @@ const award = computed(() => awards[awardIndex.value])
 const previousAward = computed(() => awards[(awardIndex.value - 1 + awards.length) % awards.length])
 const nextAward = computed(() => awards[(awardIndex.value + 1) % awards.length])
 const heroImage = computed(() => award.value?.hero ?? award.value?.gallery?.[0])
+// Dokumen (sertifikat landscape) harus utuh, bukan di-crop seperti foto. Poster portrait
+// tetap memakai kelas --poster, jadi gaya inline hanya dipasang saat hero bukan poster.
+const heroStyle = computed(() => {
+  if (award.value?.hero) return {}
+  const image = heroImage.value
+  if (!image?.width || !image?.height) return {}
+  return { aspectRatio: `${image.width} / ${image.height}`, objectFit: 'contain' as const }
+})
 
 useHead(() => ({
   title: `${award.value?.title} — ${award.value?.org}`,
@@ -39,7 +47,7 @@ useHead(() => ({
         </dl>
       </div>
       <figure v-if="heroImage" class="award-detail-image" :class="{ 'award-detail-image--poster': !!award.hero }">
-        <img :src="heroImage.src" :alt="heroImage.alt" />
+        <img :src="heroImage.src" :alt="heroImage.alt" :style="heroStyle" />
         <figcaption>
           <span>{{ String(awardIndex + 1).padStart(2, '0') }} / {{ String(awards.length).padStart(2, '0') }}</span>
           <span>{{ award.kind }}</span>
@@ -66,7 +74,7 @@ useHead(() => ({
       </aside>
     </section>
 
-    <section class="award-detail-gallery page-wrap">
+    <section v-if="award.gallery?.length" class="award-detail-gallery page-wrap">
       <AwardsAwardGallery :key="award.slug" :images="award.gallery" :label="award.galleryLabel" />
     </section>
 
@@ -74,16 +82,29 @@ useHead(() => ({
       <AwardsAwardGallery :images="award.proof" :label="award.proofLabel || 'PUBLISHED PROOF'" size="large" />
     </section>
 
-    <section v-if="award.credential" class="award-detail-credential page-wrap">
+    <section
+      v-if="award.credential"
+      class="award-detail-credential page-wrap"
+      :class="{ 'award-detail-credential--text': !award.credential.image }"
+    >
       <div class="award-detail-credential-copy">
         <p class="award-detail-kicker">CREDENTIAL</p>
         <h2>{{ award.credential.label }}</h2>
         <p class="award-detail-credential-meta">{{ award.credential.meta }}</p>
         <a :href="award.credential.pdf" target="_blank" rel="noopener" class="award-detail-credential-link">OPEN CERTIFICATE (PDF) ↗</a>
       </div>
-      <a :href="award.credential.pdf" target="_blank" rel="noopener" class="award-detail-credential-image">
+      <a v-if="award.credential.image" :href="award.credential.pdf" target="_blank" rel="noopener" class="award-detail-credential-image">
         <img :src="award.credential.image" :alt="`${award.title} certificate`" loading="lazy" decoding="async" />
       </a>
+    </section>
+
+    <section v-if="award.press" class="award-detail-press page-wrap">
+      <p class="award-detail-kicker">{{ award.proofLabel || 'PUBLISHED PROOF' }}</p>
+      <a :href="award.press.url" target="_blank" rel="noopener noreferrer" class="award-detail-press-link">
+        <strong>{{ award.press.label }}</strong>
+        <span>{{ award.press.source }} ↗</span>
+      </a>
+      <p v-if="award.press.note" class="award-detail-press-note">{{ award.press.note }}</p>
     </section>
 
     <nav class="award-detail-pagination page-wrap">
@@ -225,12 +246,53 @@ useHead(() => ({
   padding-bottom: 78px;
   padding-top: 30px;
 }
+.award-detail-credential--text { grid-template-columns: minmax(0, 1fr); }
+.award-detail-credential--text h2 { max-width: 640px; }
 .award-detail-credential h2 { font-size: clamp(24px, 2.6vw, 36px); font-weight: 600; letter-spacing: -.06em; line-height: .98; margin: 12px 0 0; max-width: 420px; }
 .award-detail-credential-meta { color: var(--muted, #7f7f7d); font-size: 12px; line-height: 1.6; margin: 18px 0 0; max-width: 400px; }
 .award-detail-credential-link { border-bottom: 1px solid var(--ink, #151515); display: inline-block; font-size: 9px; font-weight: 700; letter-spacing: .18em; margin-top: 26px; padding-bottom: 4px; text-decoration: none; }
 .award-detail-credential-link:hover { opacity: .6; }
 .award-detail-credential-image { display: block; }
 .award-detail-credential-image img { border: 1px solid var(--line, #15151529); border-radius: 14px; display: block; width: 100%; }
+.award-detail-press {
+  border-top: 1px solid var(--line, #15151529);
+  padding-bottom: 64px;
+  padding-top: 30px;
+}
+.award-detail-press-link {
+  align-items: baseline;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+  max-width: 780px;
+  text-decoration: none;
+  transition: opacity .25s ease;
+}
+.award-detail-press-link:hover { opacity: .6; }
+.award-detail-press-link strong {
+  font-size: clamp(19px, 2vw, 26px);
+  font-weight: 600;
+  letter-spacing: -.03em;
+  line-height: 1.15;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+.award-detail-press-link span {
+  color: var(--muted, #7f7f7d);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.award-detail-press-note {
+  color: var(--muted, #7f7f7d);
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 18px 0 0;
+  max-width: 620px;
+}
 .award-detail-pagination {
   border-top: 1px solid var(--line, #15151529);
   display: grid;

@@ -5,6 +5,7 @@
     <SectionsAboutSection />
     <SectionsEducationSection />
     <SectionsAwardsSection />
+    <SectionsCertificatesSection />
     <SectionsExperienceSection />
     <SectionsProjectsSection />
     <SectionsContactSection />

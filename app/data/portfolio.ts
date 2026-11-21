@@ -60,11 +60,11 @@ export const experiences: Experience[] = [
     company: 'Maybank',
     companyContext: "One of Southeast Asia's largest banking groups. This role sits in branch IT operations for the Balikpapan area, supporting 3 branch offices and 100+ employees.",
     role: 'Technology Infrastructure Engineer',
-    period: 'APR 2026 — PRESENT',
+    period: 'APR 2026 — OCT 2026',
     type: 'FULL-TIME',
     location: 'Balikpapan, Indonesia',
     image: '/infra.jpg',
-    description: 'Resolving 125+ IT service requests per month across 3 branch offices, from core banking applications and LAN connectivity to server room and hardware support.',
+    description: 'Resolved 125+ IT service requests per month across 3 branch offices, from core banking applications and LAN connectivity to server room and hardware support.',
     highlights: ['IT service desk (ITSM)', 'Core banking application support', 'Server room monitoring', 'LAN recabling projects'],
     technologies: ['ITSM', 'Windows Administration', 'Core Banking', 'LAN & Cabling', 'Vendor Coordination', 'Backup'],
     contributions: [
@@ -79,7 +79,7 @@ export const experiences: Experience[] = [
       'Managed backup processes for IT systems'
     ],
     impact: {
-      summary: 'Runs branch-level IT support for 3 offices and 100+ employees: requests get resolved on site, server room conditions stay within tolerance, and new or relocated branches come online with working hardware and applications.',
+      summary: 'Ran branch-level IT support for 3 offices and 100+ employees: requests were resolved on site, server room conditions stayed within tolerance, and new or relocated branches came online with working hardware and applications.',
       stats: [
         { value: '125+', label: 'REQUESTS / MONTH' },
         { value: '3', label: 'BRANCH OFFICES' },
@@ -259,6 +259,18 @@ export const experiences: Experience[] = [
   }
 ]
 
+export interface Certificate {
+  title: string
+  issuer: string
+  date: string
+  credentialId?: string
+  verifyUrl?: string
+  preview: string
+  pdf: string
+  pages?: number
+  note?: string
+}
+
 export interface AwardImage {
   src: string
   alt: string
@@ -272,6 +284,13 @@ export interface AwardCredential {
   pdf: string
   label: string
   meta: string
+}
+
+export interface AwardPress {
+  label: string
+  source: string
+  url: string
+  note?: string
 }
 
 export interface Award {
@@ -290,11 +309,48 @@ export interface Award {
   gallery: AwardImage[]
   proofLabel?: string
   proof?: AwardImage[]
+  press?: AwardPress
   credential?: AwardCredential
 }
 
 // Dari CV: beasiswa dan organisasi. Detail diambil dari foto kerja di D:\\Project\\Raw.
 export const awards: Award[] = [
+  {
+    title: 'Top Graduate Award — Learning Outside the Study Programme',
+    org: 'Faculty of Science and Information Technology (FSTI), Institut Teknologi Kalimantan',
+    period: 'MAY 2026',
+    slug: 'fsti-top-graduate-2026',
+    kind: 'ACADEMIC AWARD',
+    role: 'Awardee · Graduating cohort, Wisuda ke-20',
+    summary: 'Named the faculty\'s top graduate for participation in learning outside the study programme, with 35 SKS of MBKM credit conversion — announced by FSTI ITK at the 20th graduation briefing and published on the university\'s news site.',
+    context: 'FSTI is the faculty of science and information technology at Institut Teknologi Kalimantan. For each graduating cohort it recognises the graduate with the highest participation in learning outside the study programme — courses, certifications, and training pursued beyond the curriculum. This one was presented at Pembekalan Wisuda ke-20 on 6 May 2026, certificate no. 1732/IT10.1/AK.05/2026, signed by the Dean of FSTI.',
+    contributions: [
+      'Recognised for learning completed outside the study programme, with 35 SKS converted through MBKM — internships and off-campus learning formally credited toward the degree.',
+      'Backed by five certifications taken in 2026 alone — AWS Cloud & Gen AI (Dicoding), Spec-Driven Development with Kiro (Dicoding), CCEP (Red Team Leaders), and two Digital Talent Academy network administrator certifications (Komdigi).',
+      'Two internships at PT Komatsu Remanufacturing Asia from January 2025 to February 2026 — UI/UX design, then web development on the Employee Information System serving 700+ employees.',
+      'Teaching assistant for networking and Linux courses: 7 courses across four semesters.',
+      'Bank Indonesia scholarship awardee through GenBI Balikpapan while keeping the degree on track, graduating with a GPA of 3.59 / 4.00.',
+      'Received at Pembekalan Wisuda ke-20 on 6 May 2026, signed and stamped by the Dean of FSTI.'
+    ],
+    skills: ['Self-directed learning', 'Certification track record', 'Consistency across semesters'],
+    galleryLabel: 'THE AWARD',
+    gallery: [
+      { src: '/awards/credentials/fsti-top-graduate-2026.jpg', alt: 'Certificate of academic award for the top graduate of FSTI ITK, 6 May 2026', caption: 'Certificate no. 1732/IT10.1/AK.05/2026 — signed and stamped by the Dean of FSTI, 6 May 2026.', width: 1600, height: 1131 }
+    ],
+    credential: {
+      image: '',
+      pdf: '/awards/credentials/fsti-top-graduate-2026.pdf',
+      label: 'CERTIFICATE OF ACADEMIC AWARD',
+      meta: 'FSTI, Institut Teknologi Kalimantan · issued 6 May 2026 · no. 1732/IT10.1/AK.05/2026'
+    },
+    proofLabel: 'PUBLISHED PROOF',
+    press: {
+      label: 'FSTI ITK Bekali Calon Wisudawan Hadapi Dunia Profesional melalui Pembekalan Wisuda 2026',
+      source: 'Humas ITK · itk.ac.id · 7 May 2026',
+      url: 'https://itk.ac.id/berita/fsti-itk-bekali-calon-wisudawan-hadapi-dunia-profesional-melalui-pembekalan-wisuda-2026',
+      note: 'The university news release names the award category and the recipient, and states the 35 SKS MBKM conversion. Independent source — not self-reported.'
+    }
+  },
   {
     title: 'Bank Indonesia Scholarship Awardee',
     org: 'GenBI Balikpapan — Environment Division',
@@ -364,6 +420,63 @@ export const awards: Award[] = [
       label: 'CERTIFICATE OF SERVICE',
       meta: 'HMSI ITK · no. 499/SFT/BPH/SYNERGIA/HMSI/VII/2024 · 300 SK2PM · signed by Sri Rahayu Natasia, Koordinator Program Studi Sistem Informasi'
     }
+  }
+]
+
+export const certificates: Certificate[] = [
+  {
+    title: 'Belajar Dasar Cloud dan Gen AI di AWS',
+    issuer: 'Dicoding Indonesia',
+    date: '28 OCT 2026',
+    credentialId: 'JLX1K45QJP72',
+    verifyUrl: 'https://www.dicoding.com/certificates/JLX1K45QJP72',
+    preview: '/certificates/aws-cloud-genai-dicoding.jpg',
+    pdf: '/certificates/aws-cloud-genai-dicoding.pdf',
+    pages: 3,
+    note: 'Cloud fundamentals and generative AI on AWS. Valid through October 2029.'
+  },
+  {
+    title: 'Spec-Driven Development dengan Kiro',
+    issuer: 'Dicoding Indonesia',
+    date: '16 OCT 2026',
+    credentialId: 'JMZVL3WOOXN9',
+    verifyUrl: 'https://www.dicoding.com/certificates/JMZVL3WOOXN9',
+    preview: '/certificates/kiro-spec-driven-development-dicoding.jpg',
+    pdf: '/certificates/kiro-spec-driven-development-dicoding.pdf',
+    pages: 3,
+    note: 'Spec-driven workflow with Kiro. Valid through October 2029.'
+  },
+  {
+    title: 'Certified Cybersecurity Educator Professional (CCEP)',
+    issuer: 'Red Team Leaders',
+    date: '15 OCT 2026',
+    verifyUrl: 'https://courses.redteamleaders.com/exam-completion/88a12cc2b0683eed',
+    preview: '/certificates/ccep-red-team-leaders.jpg',
+    pdf: '/certificates/ccep-red-team-leaders.pdf',
+    pages: 1,
+    note: 'Completed all requirements and passed the CCEP exam.'
+  },
+  {
+    title: 'Intermediate Associate Network Administrator — Nasional',
+    issuer: 'Digital Talent Academy · Komdigi',
+    date: '25 SEP 2026',
+    verifyUrl: 'https://mapi.sdmdigital.id/get-file?path=output_signed/212-1322-12088/7aff8ca2-3df3-4093-a4bd-5734078a3e28.pdf&disk=dts-storage-sertifikat',
+    credentialId: '21212088840-2942/DTA/BLSDM.Komdigi/2026',
+    preview: '/certificates/dta-intermediate-network-administrator.jpg',
+    pdf: '/certificates/dta-intermediate-network-administrator.pdf',
+    pages: 2,
+    note: 'Digital Talent Scholarship 2026, 12 training hours.'
+  },
+  {
+    title: 'Fundamental Associate Network Administrator — Nasional',
+    issuer: 'Digital Talent Academy · Komdigi',
+    date: '13 JUL 2026',
+    verifyUrl: 'https://mapi.sdmdigital.id/get-file?path=output_signed/212-1322-12087/a4c4b589-b990-40ed-8055-4cf76cb37ff6.pdf&disk=dts-storage-sertifikat',
+    credentialId: '21212087840-9331/DTA/BLSDM.Komdigi/2026',
+    preview: '/certificates/dta-fundamental-network-administrator.jpg',
+    pdf: '/certificates/dta-fundamental-network-administrator.pdf',
+    pages: 2,
+    note: 'Digital Talent Scholarship 2026, 12 training hours.'
   }
 ]
 

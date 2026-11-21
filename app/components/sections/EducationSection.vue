@@ -1,6 +1,6 @@
 ﻿<script setup lang="ts">
 const education = [
-  { institution: 'Kalimantan Institute of Technology', degree: 'Bachelor of Computer Science in Information System', period: '2022 — 2026', detail: 'GPA 3.59 / 4.00 · Thesis: UI/UX Design of Employee Information System Application' },
+  { institution: 'Kalimantan Institute of Technology', degree: 'Bachelor of Computer Science in Information System', period: '2022 — 2026', detail: 'GPA 3.59 / 4.00 · Thesis: UI/UX Design of Employee Information System Application', award: { slug: 'fsti-top-graduate-2026', label: 'FACULTY AWARD — LEARNING OUTSIDE THE STUDY PROGRAMME' } },
   { institution: 'SMKN 6 Balikpapan', degree: 'Computer and Network Engineering', period: '2019 — 2022', detail: 'MikroTik networking, routing, VPN, firewall configuration, and network assembly' }
 ]
 
@@ -21,6 +21,7 @@ onMounted(() => useReveal())
           <h3>{{ item.institution }}</h3>
           <p class="education-degree">{{ item.degree }}</p>
           <p class="education-detail">{{ item.detail }}</p>
+          <NuxtLink v-if="item.award" :to="`/awards/${item.award.slug}`" class="education-award">{{ item.award.label }} ↗</NuxtLink>
         </div>
         <div class="education-period">{{ item.period }}</div>
       </article>
@@ -122,6 +123,19 @@ onMounted(() => useReveal())
   margin: 8px 0 0;
   max-width: 640px;
 }
+.education-award {
+  border-bottom: 1px solid currentColor;
+  color: var(--ink);
+  display: inline-block;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  margin-top: 12px;
+  padding-bottom: 2px;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: opacity 0.25s ease;
+}
+.education-award:hover { opacity: 0.55; }
 .education-period {
   color: var(--muted);
   font-size: 10px;
