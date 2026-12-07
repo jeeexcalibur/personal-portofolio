@@ -482,6 +482,47 @@ export const certificates: Certificate[] = [
 
 export const projects: Project[] = [
   {
+    title: 'Praxis Web',
+    category: 'WEB DEVELOPMENT',
+    description: 'A one-page site where small businesses order a website: a 5-step brief shows a live price range, sends the brief to WhatsApp, and logs it as a row in Google Sheets — no backend, no sign-up.',
+    image: '/projects/praxis-web/cover.jpg',
+    tags: ['React', 'Vite', 'Google Apps Script', 'Google Sheets', 'Vitest', 'Vercel'],
+    demoUrl: 'https://praxis.anandajein.my.id',
+    repoUrl: 'https://github.com/jeeexcalibur/praxis',
+    role: 'Solo Project',
+    featured: true,
+    contributions: [
+      'Wrote the product spec first, then built the site in Vite + React with plain CSS tokens and no UI library',
+      'Built a 5-step brief wizard (business, pages and features, style, content, contact) that keeps answers when moving between steps',
+      'Wrote pricing as a pure function: base price plus pages, add-ons, and help services, shown as a rounded price range that updates on every choice',
+      'Composed the WhatsApp message and the Sheet payload from the same brief, so the client and the owner see the same summary',
+      'Stored each brief as a Google Sheet row through an Apps Script web app, escaping inputs that start with = or + so they stay text, not formulas',
+      'Kept brand, contact, prices, and demos in a single config file, and built five static demo sites (cafe, service, shop, clinic, tutoring) as live examples'
+    ],
+    galleryLabel: 'SCREENS — LIVE SITE',
+    gallery: [
+      { src: '/projects/praxis-web/cover.jpg', alt: 'Praxis Web hero with the headline Website usahamu, dengan harga yang jelas dari awal and a brief receipt card', caption: 'Hero — the promise up front: a clear price before any chat, with the 5 brief steps on a receipt card.', width: 1440, height: 900 },
+      { src: '/projects/praxis-web/01-brief-wizard.jpg', alt: 'Brief wizard step 1 with business name, business type, and goal, next to a price estimate receipt', caption: 'Brief wizard — step 1 of 5, with the estimate breakdown updating beside the form.', width: 1440, height: 1010 },
+      { src: '/projects/praxis-web/02-packages.jpg', alt: 'Package cards for Company Profile, Landing Page, and maintenance with price tags', caption: 'Packages — Company Profile, Landing Page, and monthly maintenance, all read from one config file.', width: 1440, height: 640 },
+      { src: '/projects/praxis-web/03-demos.jpg', alt: 'Grid of five demo website cards for a cafe, AC service, fabric shop, dental clinic, and tutoring centre', caption: 'Demos — five example sites for the business types the service targets.', width: 1440, height: 1220 },
+      { src: '/projects/praxis-web/04-demo-kafe.jpg', alt: 'Kedai Ombak Pagi demo cafe website hero with a sunrise over the sea', caption: 'Cafe demo — Kedai Ombak Pagi, with a banner linking back to order a site like it.', width: 1440, height: 900 }
+    ],
+    impact: {
+      summary: 'Replaced back-and-forth price questions over chat with a self-serve brief: a prospect sees a price range before contacting, and every brief lands in WhatsApp and in a spreadsheet at the same time.',
+      stats: [
+        { value: '5', label: 'BRIEF STEPS' },
+        { value: '5', label: 'DEMO SITES' },
+        { value: '35', label: 'AUTOMATED TESTS' }
+      ],
+      details: [
+        'Runs with no server of its own: static hosting on Vercel plus a free Google Apps Script endpoint',
+        'If the Sheet is not set up, the brief still goes to WhatsApp, so the order flow never blocks',
+        'Tests cover pricing, message building, the Sheet request, input validation, and the Apps Script receiver, and fail if the Sheet columns drift from the script',
+        'Prices live in one config file, so changing a rate needs no component edits'
+      ]
+    }
+  },
+  {
     title: 'AWS Idle Resource Checker',
     category: 'CLOUD INFRASTRUCTURE',
     description: 'A Python tool that scans EC2 instances, reads CPU utilisation from CloudWatch, flags idle servers, and estimates what keeping them running costs per month. Built and tested in a locked-down AWS Free Plan lab.',

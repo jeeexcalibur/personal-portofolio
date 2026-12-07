@@ -61,6 +61,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://anandajein.my.id/projects/praxis-web</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://anandajein.my.id/projects/aws-idle-resource-checker</loc>
     <lastmod>2026-11-21</lastmod>
     <changefreq>monthly</changefreq>
