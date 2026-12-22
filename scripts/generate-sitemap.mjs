@@ -18,7 +18,7 @@ function section(key, nextKey) {
 }
 
 const slugs = (chunk) => [...chunk.matchAll(/slug:\s*'([^']+)'/g)].map((m) => m[1])
-const titles = (chunk) => [...chunk.matchAll(/\n\s{4}title:\s*'([^']+)'/g)].map((m) => m[1])
+const titles = (chunk) => [...chunk.matchAll(/\n\s{4}title:\s*(?:'([^']+)'|"([^"]+)")/g)].map((m) => m[1] ?? m[2])
 
 const slugify = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
 

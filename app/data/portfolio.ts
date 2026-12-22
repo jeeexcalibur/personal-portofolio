@@ -482,6 +482,42 @@ export const certificates: Certificate[] = [
 
 export const projects: Project[] = [
   {
+    title: "Ticket'in",
+    category: 'FULLSTACK DEVELOPMENT',
+    description: 'A personal ticket log for IT support work. It installs as a PWA, keeps working without a signal, and syncs tickets and photos between phone and laptop once the connection is back.',
+    image: '/projects/ticket-in/cover.jpg',
+    tags: ['React', 'Vite', 'PWA', 'Supabase', 'PostgreSQL', 'IndexedDB', 'three.js', 'Vitest', 'Cloudflare Pages'],
+    demoUrl: 'https://demo-ticketin.anandajein.my.id',
+    repoUrl: 'https://github.com/jeeexcalibur/Helpdesk-Ticketing',
+    role: 'Solo Project',
+    featured: true,
+    contributions: [
+      'Set the problem, requirements, and design decisions from daily IT support work, and wrote the code together with an AI coding agent (Claude Code)',
+      'Designed it offline-first: every screen reads and writes IndexedDB, and each change enters a send queue in the same transaction before syncing to Supabase',
+      'Made retries safe by creating IDs on the device, so resending after a lost response never duplicates a ticket',
+      'Settled edits from two devices by sending only the changed fields; if both touch the same field, the last one sent wins',
+      'Numbered tickets per month (DES26-001) in a Postgres trigger with an advisory lock, and guarded every table with Row Level Security',
+      'Turned open tickets into a 3D keyboard on the home screen: one key per ticket, coloured by status, and tapping a key opens it'
+    ],
+    galleryLabel: 'SCREENS — LIVE DEMO',
+    gallery: [
+      { src: '/projects/ticket-in/cover.jpg', alt: "Ticket'in home screen on a laptop with a 3D keyboard, six open tickets, and a search field", caption: 'Home — six open tickets on the 3D keyboard, with the same tickets listed below.', width: 1440, height: 1014 },
+      { src: '/projects/ticket-in/01-phone-home.jpg', alt: "Ticket'in home screen on a phone with the 3D keyboard above the ticket list", caption: 'Phone — the same home screen, with New ticket always within thumb reach.', width: 780, height: 1688 },
+      { src: '/projects/ticket-in/02-offline.jpg', alt: 'Ticket list while offline, with a new ticket marked as not synced yet', caption: 'Offline — a ticket created without a connection, marked "Belum sinkron" (not synced yet).', width: 780, height: 1688 },
+      { src: '/projects/ticket-in/03-search.jpg', alt: 'Search results for printer showing past tickets with their solutions', caption: 'Search — past fixes found by title, notes, or solution text.', width: 780, height: 1688 },
+      { src: '/projects/ticket-in/04-monthly-recap.jpg', alt: 'Monthly recap with tickets received, tickets closed, and median resolution time', caption: 'Monthly recap — tickets in, tickets closed, median resolution time, and a split by category. Demo data.', width: 780, height: 1688 }
+    ],
+    impact: {
+      summary: 'Puts requests, fixes, and the monthly recap in one place that can be updated from a phone while standing in front of the problem, even in a room with poor signal.',
+      details: [
+        'Past solutions stay searchable, so a fix that worked once can be found again',
+        'The monthly recap shows median resolution time with and without time spent waiting on others, with CSV export and a ZIP backup of all data and photos',
+        'Photos are shrunk to about 300 KB and stripped of location metadata before upload',
+        'The public demo needs no login: 24 made-up tickets run against a mock server in the browser, so offline mode can be tried by cutting the connection'
+      ]
+    }
+  },
+  {
     title: 'Praxis Web',
     category: 'WEB DEVELOPMENT',
     description: 'A one-page site where small businesses order a website: a 5-step brief shows a live price range, sends the brief to WhatsApp, and logs it as a row in Google Sheets — no backend, no sign-up.',
