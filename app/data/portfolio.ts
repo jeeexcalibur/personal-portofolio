@@ -59,7 +59,7 @@ export const experiences: Experience[] = [
     slug: 'bri-it-engineer',
     company: 'PT Bank Rakyat Indonesia (Persero)',
     companyContext: "Bank Rakyat Indonesia is one of Indonesia's largest state-owned banks.",
-    role: 'Information Technologu Engineer',
+    role: 'Information Technology Engineer',
     period: 'DEC 2026 — PRESENT',
     type: 'FULL-TIME',
     location: 'Balikpapan, Indonesia',
