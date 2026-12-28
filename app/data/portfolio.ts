@@ -57,15 +57,15 @@ export interface Project {
 export const experiences: Experience[] = [
   {
     slug: 'bri-it-engineer',
-    company: 'BRI',
+    company: 'PT Bank Rakyat Indonesia (Persero)',
     companyContext: "Bank Rakyat Indonesia is one of Indonesia's largest state-owned banks.",
-    role: 'IT Engineer',
+    role: 'Information Technologu Engineer',
     period: 'DEC 2026 — PRESENT',
     type: 'FULL-TIME',
     location: 'Balikpapan, Indonesia',
     image: '/bri.jpg',
     description: 'IT engineering at BRI in Balikpapan: user and hardware support, LAN and network connectivity, and branch applications and servers.',
-    highlights: ['User & hardware support', 'LAN & network', 'Branch applications', 'Branch servers'],
+    highlights: ['User & hardware support', 'LAN & Network', 'Branch applications', 'Branch servers'],
     technologies: ['IT Support', 'Hardware', 'LAN & Networking', 'Server Administration'],
     contributions: [
       'Support users with PC, peripheral, and other hardware issues',
