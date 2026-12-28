@@ -4,7 +4,7 @@ import { experiences } from '~/data/portfolio'
 useHead({
   title: 'Experience',
   meta: [
-    { name: 'description', content: 'Full work history of Jein Ananda — IT Infrastructure Engineer at Maybank, web developer and UI/UX designer at PT Komatsu Remanufacturing Asia, teaching assistant at Kalimantan Institute of Technology.' }
+    { name: 'description', content: 'Full work history of Jein Ananda — IT Engineer at BRI, previously IT Infrastructure Engineer at Maybank, web developer and UI/UX designer at PT Komatsu Remanufacturing Asia, teaching assistant at Kalimantan Institute of Technology.' }
   ]
 })
 </script>
@@ -15,7 +15,7 @@ useHead({
       <NuxtLink to="/" class="experience-index-back">← BACK TO HOME</NuxtLink>
       <p class="experience-index-kicker">CAREER ARCHIVE</p>
       <h1>EXPERIENCE</h1>
-      <p class="experience-index-lead">Four roles, one thread: keeping systems working and making them easier to use. Each entry opens the full breakdown — what I did, what changed, and what it taught me.</p>
+      <p class="experience-index-lead">Five roles, one thread: keeping systems working and making them easier to use. Each entry opens the full breakdown — what I did, what changed, and what it taught me.</p>
     </header>
 
     <div class="experience-index-list page-wrap">

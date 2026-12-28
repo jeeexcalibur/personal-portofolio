@@ -58,7 +58,7 @@ useHead(() => ({
           </li>
         </ol>
       </div>
-      <aside class="experience-detail-impact">
+      <aside v-if="experience.impact" class="experience-detail-impact">
         <h2>The Impact</h2>
         <p class="experience-detail-impact-summary">{{ experience.impact?.summary }}</p>
         <div v-if="experience.impact?.stats" class="experience-detail-stats">

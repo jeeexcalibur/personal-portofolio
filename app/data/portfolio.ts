@@ -56,6 +56,25 @@ export interface Project {
 // sudah tayang. Jangan menambah angka tanpa sumber yang bisa ditunjukkan saat interview.
 export const experiences: Experience[] = [
   {
+    slug: 'bri-it-engineer',
+    company: 'BRI',
+    companyContext: "Bank Rakyat Indonesia is one of Indonesia's largest state-owned banks.",
+    role: 'IT Engineer',
+    period: 'DEC 2026 — PRESENT',
+    type: 'FULL-TIME',
+    location: 'Balikpapan, Indonesia',
+    image: '/bri.jpg',
+    description: 'IT engineering at BRI in Balikpapan: user and hardware support, LAN and network connectivity, and branch applications and servers.',
+    highlights: ['User & hardware support', 'LAN & network', 'Branch applications', 'Branch servers'],
+    technologies: ['IT Support', 'Hardware', 'LAN & Networking', 'Server Administration'],
+    contributions: [
+      'Support users with PC, peripheral, and other hardware issues',
+      'Handle LAN and network connectivity for day-to-day operations',
+      'Support the applications and servers used at branch level'
+    ],
+    skillsGained: ['User Support', 'Hardware Troubleshooting', 'LAN & Networking', 'Branch Application Support']
+  },
+  {
     slug: 'maybank-it-infrastructure-engineer',
     company: 'Maybank',
     companyContext: "One of Southeast Asia's largest banking groups. This role sits in branch IT operations for the Balikpapan area, supporting 3 branch offices and 100+ employees.",
